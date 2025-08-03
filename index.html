@@ -1,0 +1,84 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Mini Race Game</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"> 
+</head> 
+<body> 
+    <div id="game-container" class="season-sunny"> 
+        <div id="game-area"> 
+            
+            <div id="ui-wrapper"> 
+                <div id="ui-left"> 
+                    <div id="time-display" class="ui-element"> 
+                        <span class="ui-icon">⏱️</span> 
+                        <span id="time-value" class="ui-value">00:00</span> 
+                    </div> 
+                    <div id="fuel-display" class="ui-element"> 
+                        <span class="ui-icon">⛽</span> 
+                        <span id="fuel-value" class="ui-value">100%</span> 
+                    </div> 
+                </div> 
+                
+                <button id="pause-button">⏸️</button> 
+
+                <div id="score-display" class="ui-element"> 
+                    <span class="ui-label">SCORE</span> 
+                    <span id="score-value">0</span> 
+                </div> 
+            </div> 
+
+            <div id="visual-effects"></div> 
+
+            <div id="game-over-screen" class="hidden"> 
+                <h1>GAME OVER</h1> 
+                <p>Skor Akhir: <span id="final-score">0</span></p> 
+                <p class="high-score-text">SKOR TERTINGGI: <span id="final-high-score">0</span></p> 
+                <button id="restart-button">Mulai Lagi</button> 
+                <button id="back-to-menu-button" class="menu-button">KEMBALI KE MENU</button> 
+            </div> 
+
+            <div id="pause-screen" class="hidden"> 
+                <p>GAME PAUSED</p> 
+            </div> 
+
+            <!-- FITUR BARU: Start Menu Screen --> 
+            <div id="start-menu-screen"> 
+                <h1>MINI RACE GAME</h1> 
+                <p class="high-score-text">SKOR TERTINGGI: <span id="high-score-value">0</span></p> 
+                <button id="start-game-button" class="menu-button">MULAI BERMAIN</button> 
+                <button id="instructions-button" class="menu-button">CARA BERMAIN</button> 
+            </div> 
+
+            <!-- FITUR BARU: Instructions Screen --> 
+            <div id="instructions-screen" class="hidden"> 
+                <h2>CARA BERMAIN</h2> 
+                <p>Geser ke kiri atau kanan untuk berpindah jalur.</p> 
+                <p>Kumpulkan koin untuk poin dan bensin untuk mengisi bahan bakar.</p> 
+                <p>Hindari rintangan! Kumpulkan perisai untuk kebal sementara.</p> 
+                <button id="close-instructions-button" class="menu-button">TUTUP</button> 
+            </div> 
+
+        </div> 
+
+        <div id="controls"> 
+            <button id="left-button" class="control-button">◀️</button> 
+            <button id="right-button" class="control-button">▶️</button> 
+        </div> 
+    </div> 
+    
+    <audio id="coinSound" src="assets/sounds/coin.mp3"></audio> 
+    <audio id="fuelSound" src="assets/sounds/fuel.mp3"></audio> 
+    <audio id="crashSound" src="assets/sounds/crash.mp3"></audio> 
+    <audio id="buttonSound" src="assets/sounds/button.mp3"></audio> 
+    <audio id="bgMusic" src="assets/sounds/bg_music.mp3" loop></audio> 
+    <audio id="menuMusic" src="assets/sounds/menu_music.mp3" loop></audio> 
+
+    <script src="script.js"></script> 
+</body> 
+</html> 

@@ -1,0 +1,631 @@
+:root { 
+    --track-width: 400px; 
+    --car-width: 100px; 
+    --car-height: 150px; 
+    --lane-count: 3; 
+    --lane-width: calc(var(--track-width) / var(--lane-count)); 
+    --animation-speed: 0.7s; 
+} 
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+} 
+
+/* Latar Belakang Musim. Kita terapkan di body atau #game-container */
+/* Perhatikan selektornya sekarang #game-container, bukan #game-area */
+#game-container.season-sunny {
+    background: url('assets/images/city_background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+#game-container.season-cloudy {
+    background: url('assets/images/seaside_background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+#game-container.season-snowy {
+    background: url('assets/images/snow_background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+#game-container { 
+    position: relative; 
+    width: 100vw; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    overflow: hidden; 
+} 
+
+#game-area {
+    width: var(--track-width);
+    height: 100%;
+    position: relative;
+    /* --- KODE LAMA YANG HILANG, DIKEMBALIKAN DI SINI --- */
+    background: url('assets/images/road_hd.jpg');
+    background-size: 100% auto;
+    /* ------------------------------------------------ */
+    border-left: 20px solid #555;
+    border-right: 20px solid #555;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    z-index: 1;
+    /* Perbarui properti animasi di sini */
+    animation: track-move linear infinite var(--animation-speed);
+}
+
+/* Modifikasi pseudo-element ::before untuk gradasi jalan */
+#game-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradasi overlay untuk jalan */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.2) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Tambahkan pseudo-element ::after untuk garis jalan */
+#game-area::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(to bottom, #fff 0, #fff 20px, transparent 20px, transparent 60px),
+        repeating-linear-gradient(to bottom, #fff 0, #fff 20px, transparent 20px, transparent 60px);
+    background-size: 10px 100%, 10px 100%;
+    background-position: calc(var(--lane-width) - 5px) 0, calc(2 * var(--lane-width) - 5px) 0;
+    background-repeat: repeat-y;
+    animation: lines-move linear infinite var(--animation-speed);
+    z-index: 3;
+    pointer-events: none;
+} 
+
+/* Perbaiki animasi track-move */
+@keyframes track-move {
+    from { background-position-y: 0; }
+    to { background-position-y: 400px; }
+}
+
+@keyframes lines-move {
+    from { background-position-y: 0; }
+    to { background-position-y: 80px; }
+} 
+
+/* --- Tampilan Musim Cerah (Default) --- */
+#game-area::before {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+    filter: brightness(1);
+}
+
+/* --- Tampilan Musim Mendung --- */
+#game-container.season-cloudy #game-area::before {
+    background: linear-gradient(to bottom, rgba(255, 255, 0, 0.2) 0%, rgba(255, 255, 0, 0.3) 100%);
+    filter: brightness(0.8);
+}
+
+/* --- Tampilan Musim Salju --- */
+#game-container.season-snowy #game-area::before {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.6) 100%);
+    filter: brightness(1.2);
+}
+
+/* Efek visual salju yang turun */
+#game-area.season-snowy::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/images/snowflakes.png');
+    animation: snowfall 20s linear infinite;
+    z-index: 4;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    from { background-position-y: 0; }
+    to { background-position-y: 100%; }
+}
+
+/* FITUR BARU: Gaya untuk Start Menu dan Instructions Screen */ 
+#start-menu-screen, #instructions-screen { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.85); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    text-align: center; 
+    font-size: 1.5em; 
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8); 
+    z-index: 30; 
+} 
+
+#start-menu-screen h1 { 
+    font-size: 3em; 
+    margin-bottom: 20px; 
+    color: #4CAF50; 
+    text-shadow: 3px 3px 8px rgba(0,255,0,0.5); 
+} 
+
+.menu-button { 
+    padding: 12px 25px; 
+    font-size: 1.2em; 
+    cursor: pointer; 
+    background-color: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    margin-top: 15px; 
+    box-shadow: 0 6px 10px rgba(0,0,0,0.4); 
+    transition: all 0.3s ease; 
+} 
+
+.menu-button:hover { 
+    background-color: #2E8B57; 
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 15px rgba(0,0,0,0.5); 
+} 
+
+.menu-button:active { 
+    transform: translateY(0); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); 
+} 
+
+.high-score-text { 
+    font-size: 1.1em; 
+    margin-top: 10px; 
+    color: #ADD8E6; 
+} 
+
+#instructions-screen h2 { 
+    font-size: 2em; 
+    margin-bottom: 20px; 
+    color: #FFD700; 
+} 
+
+#instructions-screen p { 
+    font-size: 1em; 
+    margin-bottom: 10px; 
+    max-width: 80%; 
+    line-height: 1.5; 
+} 
+
+/* FITUR BARU: Pastikan hidden selalu berfungsi */ 
+.hidden { 
+    display: none !important; 
+} 
+
+/* Sembunyikan elemen UI game saat start menu aktif */ 
+#game-area.menu-active #ui-wrapper, 
+#game-area.menu-active #controls, 
+#game-area.game-over #ui-wrapper, 
+#game-area.game-over #controls { 
+    display: none; 
+} 
+
+/* Efek Visual & Animasi */ 
+.shake { 
+    animation: shake 0.2s cubic-bezier(.36,.07,.19,.97) both; 
+    transform: translate3d(0, 0, 0); 
+    backface-visibility: hidden; 
+    perspective: 1000px; 
+} 
+
+@keyframes shake { 
+    10%, 90% { transform: translate3d(-1px, 0, 0); } 
+    20%, 80% { transform: translate3d(2px, 0, 0); } 
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 
+    40%, 60% { transform: translate3d(4px, 0, 0); } 
+} 
+
+.score-highlight { 
+    animation: score-pulse 0.3s ease-out; 
+} 
+
+@keyframes score-pulse { 
+    0% { transform: scale(1); } 
+    50% { transform: scale(1.2); color: #FFD700; } 
+    100% { transform: scale(1); } 
+} 
+
+.player-car.left { 
+    transform: rotate(-5deg); 
+} 
+.player-car.right { 
+    transform: rotate(5deg); 
+} 
+
+#ui-wrapper { 
+    position: absolute; 
+    top: 20px; 
+    left: 20px; 
+    right: 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    z-index: 10; 
+} 
+
+#ui-left { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+} 
+
+.ui-element { 
+    display: flex; 
+    align-items: center; 
+    padding: 8px 15px; 
+    background-color: rgba(0, 0, 0, 0.5); 
+    border-radius: 25px; 
+    color: white; 
+    font-weight: 600; 
+    font-size: 1em; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+} 
+
+.ui-icon { 
+    font-size: 1.2em; 
+    margin-right: 8px; 
+} 
+
+.ui-value { 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); 
+} 
+
+#score-display { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    background-color: rgba(0, 0, 0, 0.5); 
+    padding: 10px 20px; 
+    border-radius: 25px; 
+    color: white; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+} 
+
+#score-display .ui-label { 
+    font-size: 0.8em; 
+    font-weight: 400; 
+    text-transform: uppercase; 
+    color: #b0b0b0; 
+} 
+
+#score-display #score-value { 
+    font-size: 2em; 
+    font-weight: 600; 
+    line-height: 1; 
+} 
+
+#pause-button { 
+    width: 45px; 
+    height: 45px; 
+    border: none; 
+    border-radius: 50%; 
+    background-image: linear-gradient(135deg, #4CAF50, #2E8B57); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); 
+    color: white; 
+    font-size: 1.5em; 
+    font-weight: bold; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+} 
+
+/* Objek Game */
+.player-car, .obstacle, .coin, .fuel, .shield-powerup, .super-coin {
+   position: absolute;
+   z-index: 5; /* Tambahkan z-index */
+} 
+
+.white-truck { 
+    width: calc(var(--car-width) * 1.5); 
+    height: calc(var(--car-height) * 2.0); 
+} 
+
+.player-car { 
+    width: var(--car-width); 
+    height: var(--car-height); 
+    bottom: 40px; 
+    background: url('assets/images/player_car_3d.png') no-repeat center center; 
+    background-size: contain; 
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); 
+    transition: left 0.3s cubic-bezier(.25,.75,.5,1.25), transform 0.3s ease-in-out; 
+} 
+
+/* style.css: Perbarui kode ini */
+.player-car.shielded {
+    box-shadow: 0 0 20px 8px rgba(0, 255, 255, 0.8),
+                0 0 40px 15px rgba(0, 255, 255, 0.5);
+    animation: shield-glow 0.8s infinite alternate;
+}
+
+@keyframes shield-glow {
+    from {
+        box-shadow: 0 0 20px 8px rgba(0, 255, 255, 0.8),
+                    0 0 40px 15px rgba(0, 255, 255, 0.5);
+    }
+    to {
+        box-shadow: 0 0 30px 12px rgba(0, 255, 255, 1),
+                    0 0 60px 20px rgba(0, 255, 255, 0.7);
+    }
+}
+
+.obstacle { 
+    width: var(--car-width); 
+    height: var(--car-height); 
+    background-size: contain; 
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); 
+} 
+
+.coin { 
+    width: 100px; 
+    height: 100px; 
+    background: url('assets/images/coin_hd.png') no-repeat center center; 
+    background-size: contain; 
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); 
+} 
+
+.super-coin { 
+    width: 100px; 
+    height: 100px; 
+    background: url('assets/images/super_coin.png') no-repeat center center; 
+    background-size: contain; 
+    filter: drop-shadow(0 2px 5px rgba(255, 215, 0, 0.5)); 
+} 
+
+.fuel { 
+    width: 100px; 
+    height: 100px; 
+    background: url('assets/images/fuel_can.png') no-repeat center center; 
+    background-size: contain; 
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); 
+} 
+
+.shield-powerup { 
+    width: 100px; 
+    height: 100px; 
+    background: url('assets/images/shield_icon.png') no-repeat center center; 
+    background-size: contain; 
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); 
+} 
+
+/* style.css: Tambahkan kode ini */
+/* style.css */
+
+.player-car.hit {
+    animation: hit-flash 0.3s ease-in-out;
+}
+
+@keyframes hit-flash {
+    0%, 100% { filter: brightness(100%); }
+    50% { filter: brightness(150%) sepia(100%) hue-rotate(-50deg) saturate(200%); } /* Berkedip merah/oranye */
+}
+
+.player-car.crash {
+    animation: crash-rotate 0.5s ease-out forwards, fade-out 0.5s ease-in forwards;
+}
+
+@keyframes crash-rotate {
+    to {
+        transform: rotate(30deg) translateY(-50px);
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+/* style.css: Tambahkan kode ini */
+.collect-animation {
+    position: absolute;
+    background-color: rgba(255, 255, 0, 0.7);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: collect-pulse 0.5s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes collect-pulse {
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* style.css */
+
+/* Styling untuk notifikasi umum (seperti koin, bensin) */
+/* GANTI SELURUH BLOK CSS INI */
+.score-notification {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    z-index: 50;
+    opacity: 0; /* Sembunyikan di awal */
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out; /* Tambahkan transisi */
+}
+
+/* Biarkan class spesifik ini */
+.score-notification.coin-notification {
+    color: #ffd700;
+}
+.score-notification.super-coin-notification {
+    color: #ff4500;
+    font-size: 1.5rem;
+}
+.score-notification.fuel-notification {
+    color: #32cd32;
+}
+
+@keyframes floating-up {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50px);
+    }
+}
+
+/* Styling untuk notifikasi shield (sudah diperbaiki) */
+#shield-notification {
+    position: absolute;
+    top: 15%; /* Pindahkan ke atas */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #e0f7fa;
+    background: linear-gradient(to right, rgba(0, 172, 193, 0.8), rgba(0, 131, 143, 0.8));
+    padding: 12px 25px;
+    border-radius: 20px;
+    border: 2px solid #b2ebf2;
+    box-shadow: 0 2px 10px rgba(0, 131, 143, 0.5);
+    text-shadow: 0 1px 5px rgba(0, 131, 143, 0.8);
+    z-index: 100;
+    animation: slide-in-fade-out 7s ease-out forwards;
+    letter-spacing: 1px;
+}
+
+/* Animasi geser dan pudar */
+@keyframes slide-in-fade-out {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.9); }
+    15% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    85% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-30px) scale(1.1); }
+}
+
+/* Efek visual perisai pada mobil (tetap sama atau bisa disesuaikan) */
+.player-car.shielded::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: pulse-glow 1s infinite alternate;
+}
+
+@keyframes pulse-glow {
+    from {
+        box-shadow: 0 0 15px 5px rgba(0, 255, 255, 0.7);
+    }
+    to {
+        box-shadow: 0 0 25px 10px rgba(0, 255, 255, 1);
+    }
+}
+
+#game-over-screen { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    text-align: center; 
+    font-size: 1.5em; 
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8); 
+    z-index: 20; 
+} 
+
+#game-over-screen.hidden { 
+    display: none; 
+} 
+
+#restart-button { 
+    padding: 10px 20px; 
+    font-size: 1.2em; 
+    cursor: pointer; 
+    background-color: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    margin-top: 20px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+} 
+
+#pause-screen { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    font-size: 2em; 
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8); 
+    z-index: 15; 
+    pointer-events: none; 
+} 
+
+#pause-screen.hidden { 
+    display: none; 
+} 
+
+#controls { 
+    position: absolute; 
+    bottom: 20px; 
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 0 20px; 
+    box-sizing: border-box; 
+    z-index: 5; 
+} 
+
+.control-button { 
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    font-size: 2em; 
+    background-color: rgba(255, 255, 255, 0.3); 
+    border: none; 
+    cursor: pointer; 
+    color: white; 
+    text-shadow: 1px 1px 2px #000; 
+    transition: background-color 0.2s ease; 
+} 
+
+.control-button:hover { 
+    background-color: rgba(255, 255, 255, 0.5); 
+} 
+
+@media (max-width: 768px) { 
+    #controls { 
+        display: none; 
+    } 
+}
